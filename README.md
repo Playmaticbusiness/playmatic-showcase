@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="playmatic-icon-v8.png" alt="Playmatic" width="90">
+  <img src="playmatic-logo-blue.png" alt="Playmatic" width="240">
 </p>
 
 <h1 align="center">Playmatic</h1>
