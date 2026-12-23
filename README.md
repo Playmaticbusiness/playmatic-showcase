@@ -91,7 +91,7 @@ Costa del Sol. WhatsApp está previsto como segunda fase.
 ## Autor
 
 **Emilio Blanco Soto** — Founder & Lead Developer
-[eblanco@playmatic.es](mailto:eblanco@playmatic.es) · [playmatic.es](https://playmatic.es)
+[contacto@playmatic.es](mailto:contacto@playmatic.es) · [playmatic.es](https://playmatic.es)
 
 ## Licencia
 
