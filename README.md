@@ -1,6 +1,6 @@
-<p align="center">
-  <img src="playmatic-logo-blue.png" alt="Playmatic" width="240">
-</p>
+<table align="center"><tr><td bgcolor="#0d1117" align="center">
+  <img src="playmatic-logo.png" alt="Playmatic" width="300">
+</td></tr></table>
 
 
 <p align="center">
