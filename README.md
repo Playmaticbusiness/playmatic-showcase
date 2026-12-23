@@ -2,7 +2,6 @@
   <img src="playmatic-logo-blue.png" alt="Playmatic" width="240">
 </p>
 
-<h1 align="center">Playmatic</h1>
 
 <p align="center">
   Asistente de IA para restaurantes: atiende mensajes y reservas por Instagram
@@ -13,6 +12,14 @@
   <a href="https://playmatic.es">playmatic.es</a> ·
   Málaga, Costa del Sol ·
   Proyecto en fase de validación
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/FastAPI-Python%203.12-009688" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Next.js-15-000000" alt="Next.js">
+  <img src="https://img.shields.io/badge/PostgreSQL-pgvector-336791" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Gemini-AI-8E75B2" alt="Gemini">
+  <img src="https://img.shields.io/badge/Instagram-Meta%20API-E4405F" alt="Instagram">
 </p>
 
 ---
@@ -28,6 +35,14 @@ menú, horarios y analíticas.
 Está pensado para restaurantes independientes que reciben reservas por
 Instagram fuera de horario o en pleno servicio, cuando nadie puede estar
 pendiente del móvil.
+
+## Cómo funciona
+
+1. Un cliente escribe al Instagram del restaurante preguntando por una mesa.
+2. El agente responde con la información real del local (menú, horarios,
+   alérgenos) y comprueba la disponibilidad de mesas en ese momento.
+3. Si hay sitio, crea la reserva y aparece al instante en el panel del
+   restaurante. Si la conversación se complica, la deriva a una persona.
 
 ## Funcionalidades
 
@@ -87,6 +102,12 @@ Detalle y canal de reporte en [SECURITY.md](SECURITY.md).
 Playmatic está en fase de validación: el producto funciona de extremo a
 extremo en entorno de pruebas y busca restaurantes piloto en Málaga y la
 Costa del Sol. WhatsApp está previsto como segunda fase.
+
+## ¿Tienes un restaurante?
+
+Estamos buscando restaurantes piloto en Málaga y la Costa del Sol para probar
+Playmatic en condiciones reales. Escríbenos a
+[contacto@playmatic.es](mailto:contacto@playmatic.es).
 
 ## Autor
 
