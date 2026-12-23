@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="favicon.svg" alt="Playmatic" width="90">
+  <img src="playmatic-icon-v8.png" alt="Playmatic" width="90">
 </p>
 
 <h1 align="center">Playmatic</h1>
