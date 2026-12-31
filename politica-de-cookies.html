@@ -93,20 +93,20 @@ header .wrap.barra .logo small{display:block}
 <h2>1. Qué son las cookies</h2>
 <p>Las cookies y tecnologías similares son pequeños archivos o identificadores que un sitio puede guardar o leer en el navegador para recordar información, medir uso, personalizar contenidos o mostrar publicidad.</p>
 <h2>2. Uso actual en esta página</h2>
-<p>Tras revisar esta variante, <strong>la página no instala cookies propias, no usa analítica, no usa píxeles publicitarios y no guarda datos en <em>localStorage</em> o <em>sessionStorage</em></strong> mediante su propio código.</p>
+<p>La página <strong>no instala cookies propias de analítica ni publicidad y no usa píxeles de seguimiento</strong>. Solo usa almacenamiento técnico en tu navegador (<code>localStorage</code>) para recordar el idioma elegido y tu elección en el aviso de cookies.</p>
 <div class="tabla"><table>
 <thead><tr><th>Tecnología</th><th>Proveedor</th><th>Finalidad</th><th>Duración</th><th>Consentimiento</th></tr></thead>
 <tbody>
-<tr><td>Cookies propias</td><td>Playmatic</td><td>No se instalan en esta variante.</td><td>—</td><td>No aplica.</td></tr>
+<tr><td>Almacenamiento técnico (<code>playmatic-lang</code> y <code>playmatic-cookies</code>)</td><td>Playmatic</td><td>Recordar el idioma ES/EN y tu elección en el aviso de cookies.</td><td>Hasta que borres los datos del sitio en tu navegador.</td><td>Técnico necesario; puedes rechazar en el aviso.</td></tr>
 <tr><td>Analítica/publicidad</td><td>—</td><td>No se carga.</td><td>—</td><td>No aplica.</td></tr>
 <tr><td>Fuentes web</td><td>Autoalojadas en playmatic.es</td><td>Orbitron e Inter se sirven desde el propio dominio; no se comunica la visita a Google Fonts.</td><td>Caché del navegador.</td><td>Sin cookie.</td></tr>
 <tr><td>Enlaces externos</td><td>Calendly, Instagram, GitHub u otros</td><td>Solo se accede si la persona pulsa el enlace; el sitio destino puede usar sus propias cookies.</td><td>Según cada tercero.</td><td>Lo gestiona el tercero en su sitio.</td></tr>
 <tr><td>Alojamiento/CDN</td><td>Proveedor en formalización</td><td>Entrega y seguridad de la web. Si instala alguna cookie técnica, será solo la necesaria para entregar la web con seguridad.</td><td>La estrictamente necesaria, si existe.</td><td>Las estrictamente técnicas necesarias pueden estar exentas; cualquier otra requiere consentimiento previo.</td></tr>
 </tbody></table></div>
-<h2>3. ¿Hace falta banner?</h2>
-<p><strong>Con el funcionamiento revisado de esta variante, no hace falta banner de cookies</strong>, porque no se instalan cookies no esenciales ni tecnologías de seguimiento. Esta conclusión debe revalidarse en el alojamiento final: si el proveedor, una analítica, un vídeo incrustado, un chat externo o cualquier tercero instala cookies no exentas, deberán bloquearse hasta obtener consentimiento y mostrarse un banner con opciones de aceptar, rechazar y configurar al mismo nivel.</p>
+<h2>3. Aviso de cookies</h2>
+<p>Al entrar verás un aviso con opciones de <strong>Aceptar</strong> y <strong>Rechazar</strong> al mismo nivel. Elijas lo que elijas, no se instala analítica ni publicidad: solo se guarda tu elección y, si cambias el idioma, esa preferencia. El aviso no vuelve a salir hasta que borres los datos del sitio.</p>
 <h2>4. Cómo gestionar cookies</h2>
-<p>La persona puede bloquear o borrar cookies desde la configuración de su navegador. Bloquear cookies técnicas de sitios externos puede afectar a funciones de esos sitios, como iniciar sesión o agendar una llamada.</p>
+<p>La persona puede bloquear o borrar cookies y datos del sitio desde la configuración de su navegador; al hacerlo, el aviso volverá a aparecer. También puede restablecer su elección ahora mismo: <button type="button" onclick="try{localStorage.removeItem('playmatic-cookies')}catch(e){};location.reload()">Cambiar mi elección de cookies</button>. Bloquear cookies técnicas de sitios externos puede afectar a funciones de esos sitios, como iniciar sesión o agendar una llamada.</p>
 <h2>5. Cambios</h2>
 <p>Si se añaden cookies o tecnologías similares, esta política se actualizará antes de su activación con nombre, proveedor, finalidad, duración y forma de retirar el consentimiento.</p>
 
@@ -115,4 +115,68 @@ header .wrap.barra .logo small{display:block}
 <nav aria-label="Legal en el pie"><a href="/">Volver a Playmatic</a><a href="aviso-legal.html">Aviso legal</a><a href="politica-de-privacidad.html">Privacidad</a><a href="politica-de-cookies.html">Cookies</a><a href="terminos-y-condiciones.html">Términos</a><a href="https://app.playmatic.es">Acceso empresas</a></nav>
 <p>© 2026 Playmatic · Proyecto en validación. Contacto: <a href="mailto:contacto@playmatic.es">contacto@playmatic.es</a>.</p>
 </div></footer>
+
+<!-- pm-cookies-v1 -->
+<style>
+.pm-cookies{position:fixed;left:20px;bottom:20px;z-index:95;width:min(430px,calc(100vw - 40px));background:#12161f;color:#F3F5FA;border:1px solid rgba(0,242,254,.35);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif}
+.pm-cookies[hidden]{display:none}
+.pm-cookies h2{font-family:Orbitron,Inter,sans-serif;font-size:1rem;letter-spacing:.04em;margin:0 0 8px;color:#fff}
+.pm-cookies p{margin:0;font-size:.92rem;line-height:1.55;color:#DCE3EE}
+.pm-cookies a{color:#00F2FE;text-underline-offset:3px}
+.pm-cookies-botones{display:flex;gap:10px;margin-top:14px}
+.pm-cookies button{flex:1;min-height:46px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;padding:10px 16px}
+.pm-cookies-aceptar{background:#00F2FE;color:#081014;border:1px solid #00F2FE}
+.pm-cookies-rechazar{background:transparent;color:#F3F5FA;border:1px solid rgba(220,227,238,.55)}
+.pm-cookies button:focus-visible,.pm-cookies a:focus-visible{outline:2px solid #8B5CF6;outline-offset:3px}
+@media(max-width:700px){.pm-cookies{left:12px;right:12px;bottom:96px;width:auto;padding:16px}}
+@media(prefers-reduced-motion:no-preference){.pm-cookies{animation:pm-cookies-in .35s ease both}@keyframes pm-cookies-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+<div class="pm-cookies" id="pm-cookies" role="region" aria-labelledby="pm-cookies-titulo" hidden>
+  <h2 id="pm-cookies-titulo"></h2>
+  <p><span id="pm-cookies-texto"></span> <a href="politica-de-cookies.html" id="pm-cookies-enlace"></a></p>
+  <div class="pm-cookies-botones">
+    <button type="button" class="pm-cookies-aceptar" id="pm-cookies-aceptar"></button>
+    <button type="button" class="pm-cookies-rechazar" id="pm-cookies-rechazar"></button>
+  </div>
+</div>
+<script>
+(function(){
+  var CLAVE='playmatic-cookies';
+  var caja=document.getElementById('pm-cookies');
+  if(!caja)return;
+  var textos={
+    es:{titulo:'Cookies y almacenamiento técnico',texto:'Usamos solo almacenamiento técnico necesario para recordar tu idioma y esta elección. Sin analítica, sin publicidad y sin seguimiento.',enlace:'Política de cookies',aceptar:'Aceptar',rechazar:'Rechazar'},
+    en:{titulo:'Cookies and technical storage',texto:'We only use technical storage needed to remember your language and this choice. No analytics, no advertising and no tracking.',enlace:'Cookie policy',aceptar:'Accept',rechazar:'Reject'}
+  };
+  function idioma(){
+    try{
+      var q=new URLSearchParams(location.search).get('lang');
+      if(q==='en'||q==='es')return q;
+      if(localStorage.getItem('playmatic-lang')==='en')return 'en';
+    }catch(e){}
+    return (document.documentElement.lang||'es').toLowerCase().indexOf('en')===0?'en':'es';
+  }
+  function pintar(){
+    var t=textos[idioma()];
+    document.getElementById('pm-cookies-titulo').textContent=t.titulo;
+    document.getElementById('pm-cookies-texto').textContent=t.texto;
+    document.getElementById('pm-cookies-enlace').textContent=t.enlace;
+    document.getElementById('pm-cookies-aceptar').textContent=t.aceptar;
+    document.getElementById('pm-cookies-rechazar').textContent=t.rechazar;
+  }
+  function elegir(valor){
+    try{localStorage.setItem(CLAVE,valor)}catch(e){}
+    caja.hidden=true;
+  }
+  document.getElementById('pm-cookies-aceptar').addEventListener('click',function(){elegir('aceptadas')});
+  document.getElementById('pm-cookies-rechazar').addEventListener('click',function(){elegir('rechazadas')});
+  var guardada=null;
+  try{guardada=localStorage.getItem(CLAVE)}catch(e){}
+  if(!guardada){pintar();caja.hidden=false;}
+  if(window.MutationObserver){
+    new MutationObserver(function(){if(!caja.hidden)pintar();})
+      .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+})();
+</script>
 </body></html>

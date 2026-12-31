@@ -2615,5 +2615,69 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
 })();
 </script>
 
+
+<!-- pm-cookies-v1 -->
+<style>
+.pm-cookies{position:fixed;left:20px;bottom:20px;z-index:95;width:min(430px,calc(100vw - 40px));background:#12161f;color:#F3F5FA;border:1px solid rgba(0,242,254,.35);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif}
+.pm-cookies[hidden]{display:none}
+.pm-cookies h2{font-family:Orbitron,Inter,sans-serif;font-size:1rem;letter-spacing:.04em;margin:0 0 8px;color:#fff}
+.pm-cookies p{margin:0;font-size:.92rem;line-height:1.55;color:#DCE3EE}
+.pm-cookies a{color:#00F2FE;text-underline-offset:3px}
+.pm-cookies-botones{display:flex;gap:10px;margin-top:14px}
+.pm-cookies button{flex:1;min-height:46px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;padding:10px 16px}
+.pm-cookies-aceptar{background:#00F2FE;color:#081014;border:1px solid #00F2FE}
+.pm-cookies-rechazar{background:transparent;color:#F3F5FA;border:1px solid rgba(220,227,238,.55)}
+.pm-cookies button:focus-visible,.pm-cookies a:focus-visible{outline:2px solid #8B5CF6;outline-offset:3px}
+@media(max-width:700px){.pm-cookies{left:12px;right:12px;bottom:96px;width:auto;padding:16px}}
+@media(prefers-reduced-motion:no-preference){.pm-cookies{animation:pm-cookies-in .35s ease both}@keyframes pm-cookies-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+<div class="pm-cookies" id="pm-cookies" role="region" aria-labelledby="pm-cookies-titulo" hidden>
+  <h2 id="pm-cookies-titulo"></h2>
+  <p><span id="pm-cookies-texto"></span> <a href="politica-de-cookies.html" id="pm-cookies-enlace"></a></p>
+  <div class="pm-cookies-botones">
+    <button type="button" class="pm-cookies-aceptar" id="pm-cookies-aceptar"></button>
+    <button type="button" class="pm-cookies-rechazar" id="pm-cookies-rechazar"></button>
+  </div>
+</div>
+<script>
+(function(){
+  var CLAVE='playmatic-cookies';
+  var caja=document.getElementById('pm-cookies');
+  if(!caja)return;
+  var textos={
+    es:{titulo:'Cookies y almacenamiento técnico',texto:'Usamos solo almacenamiento técnico necesario para recordar tu idioma y esta elección. Sin analítica, sin publicidad y sin seguimiento.',enlace:'Política de cookies',aceptar:'Aceptar',rechazar:'Rechazar'},
+    en:{titulo:'Cookies and technical storage',texto:'We only use technical storage needed to remember your language and this choice. No analytics, no advertising and no tracking.',enlace:'Cookie policy',aceptar:'Accept',rechazar:'Reject'}
+  };
+  function idioma(){
+    try{
+      var q=new URLSearchParams(location.search).get('lang');
+      if(q==='en'||q==='es')return q;
+      if(localStorage.getItem('playmatic-lang')==='en')return 'en';
+    }catch(e){}
+    return (document.documentElement.lang||'es').toLowerCase().indexOf('en')===0?'en':'es';
+  }
+  function pintar(){
+    var t=textos[idioma()];
+    document.getElementById('pm-cookies-titulo').textContent=t.titulo;
+    document.getElementById('pm-cookies-texto').textContent=t.texto;
+    document.getElementById('pm-cookies-enlace').textContent=t.enlace;
+    document.getElementById('pm-cookies-aceptar').textContent=t.aceptar;
+    document.getElementById('pm-cookies-rechazar').textContent=t.rechazar;
+  }
+  function elegir(valor){
+    try{localStorage.setItem(CLAVE,valor)}catch(e){}
+    caja.hidden=true;
+  }
+  document.getElementById('pm-cookies-aceptar').addEventListener('click',function(){elegir('aceptadas')});
+  document.getElementById('pm-cookies-rechazar').addEventListener('click',function(){elegir('rechazadas')});
+  var guardada=null;
+  try{guardada=localStorage.getItem(CLAVE)}catch(e){}
+  if(!guardada){pintar();caja.hidden=false;}
+  if(window.MutationObserver){
+    new MutationObserver(function(){if(!caja.hidden)pintar();})
+      .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+})();
+</script>
 </body>
 </html>
