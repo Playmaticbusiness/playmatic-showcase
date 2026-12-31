@@ -1651,6 +1651,35 @@ header nav{gap:26px}
 }
 </style>
 <!-- playmatic-header-spacing-20261231-1936 -->
+<style>
+/* Corrección móvil iPhone (31 dic): cabecera visible y botones normales.
+   Causa óvalos: flex:1 1 148px en .acciones se convertía en alto de
+   148px al pasar el cierre a columna; en hero el padding lateral
+   partía el texto. Cabecera absoluta quedaba bajo la barra del
+   navegador al hacer scroll: en móvil va en flujo normal. */
+@media(max-width:700px){
+  header{position:relative}
+  header .wrap.barra{padding:20px 18px 14px;row-gap:12px;column-gap:12px}
+  .barra .logo{order:1}
+  .barra .selector-idioma{order:2;margin-left:auto}
+  .barra nav{display:none}
+  .barra .nav-acciones{order:3;width:100%;display:flex;gap:10px;margin-left:0}
+  .barra .nav-acceso,.barra .nav-cta{flex:1 1 0;height:46px;min-height:46px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.88rem}
+  .selector-idioma button{min-width:44px;height:42px;min-height:42px;padding:0 12px}
+  .hero{padding-top:38px}
+  .acciones .btn,.acciones .btn-fantasma{flex:0 1 auto;height:52px;min-height:52px;max-height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.96rem;line-height:1}
+  .hero .acciones{flex-wrap:nowrap;gap:10px}
+  .hero .acciones .btn,.hero .acciones .btn-fantasma{flex:1 1 0;padding:0 12px;font-size:.93rem}
+  .cierre .acciones{flex-direction:column;align-items:stretch;gap:12px}
+  .cierre .acciones .btn,.cierre .acciones .btn-fantasma{flex:none;width:100%;height:52px;min-height:52px;max-height:52px;padding:0 16px;font-size:.94rem}
+  .precio-caja .btn,.quiz-acciones .btn,.quiz-acciones .btn-fantasma{height:52px;min-height:52px;max-height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+}
+@media(max-width:380px){
+  .hero .acciones .btn,.hero .acciones .btn-fantasma{font-size:.86rem;padding:0 8px}
+  .cierre .acciones .btn,.cierre .acciones .btn-fantasma{font-size:.86rem;padding:0 10px}
+  .barra .nav-acceso,.barra .nav-cta{font-size:.82rem}
+}
+</style>
 </head>
 <body>
 <div class="pm-precarga" role="progressbar" aria-label="Cargando Playmatic" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><div class="pm-precarga-caja"><div class="pm-precarga-anillo" aria-hidden="true"><svg viewBox="0 0 132 132"><circle class="pm-precarga-pista" cx="66" cy="66" r="60"></circle><circle class="pm-precarga-arco" cx="66" cy="66" r="60"></circle></svg><img class="pm-precarga-p" src="data:image/webp;base64,UklGRm4EAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQUxQSIIBAAABkHPbtrE957Nt27ZtW7Fbq3La/AWrs23btm3jxMnNuM/dVXIjYgJI+1/7X/tf+1+GZtkVRlqZHxftrhzb2WA/XNk6o5e7Umw1mh9en91qjx0zH+9vBR5/Xp0BHvPz8TbgMS+JQI8v5aDHN3PQ41up6PHZSPR4rTV6PBG+V0Xo8UFr9LgHvgM26HEXfIvgexqBHg+DbwF8R83RexiC3ucC9LgMvh4lebRxg2RvChmiJKNJtmlPRUxQkjrpOFwWMV5JGqXjckX7T7uqRjr211Vrqp+Lq1wHflStz3evSfYTixyrJMbaH75q+IrRex6N3hkr9JYQeqPQexmD3hYT9IYSeKfs0RtM4J2yA+9dCYE3jcDbag3eqWjC7nwUYXcpk7A7EU3YrQgg6B4MtyDolieSEhrXhlpzAu7yrHITUkWpffr8B9+9fnZm8fQKN1JIMTNH/27/Pn93TXnFH0yL9XIgxRRTSQiLadT+0/77X549IlogMp22WGAGRNr/2v/a//+GB1ZQOCDGAgAAEB8AnQEqAAEAAT4pFIlDIb+hEwhcFfgChLS3cLs7Q3OZoRTkeoRRnvIHk3R0rBRAz/wO51SR9hGJ/oJjbD2zAHc6pI+wjE/0Exth7ZgDucQfhe/UVVB6ajc6dkmyTr4kj2nEIVaYAjsjtdlkvs2CaEqYiMAddsBAJ8dE85Iy1h+cdNDdbdAmMo+++Ydj9qA9HmhbIrM5CC6v8DJcVj75v3tskOjfJSiTRxJI9ps/AgFH0hgtcpotaEjWhtiVdbGWkMkfVqLAF9pZhZIOdUiiaysCOEeIv8DudUMvaobUPwYr0DHn01/A7nVJH2EYn+gmNsPbMAdzqkj7CMT/QTG2GoAA/v/uWUAABf//+h5MMzIWJlKvzdsiDzFy2f++0cJEYb/TKQ1Jfw2Y+xj/+cu454JretwwWGD9Gkxmy6Fl1TmPDA+Zi/owWcrUPb0C1nOowT7iDsqoT2n7K9e1p6WyskLo0RdbsCjenfzhfapA1b8avgB9sJIk2KxeWD6iyFNE8xTxyalHH8CiKxGCcTQXbEMu0Wgv/+l1QgBazpKczrVQ+Rl20KItcC7g6kzWMRdcNBUoRGmuMuvdMX8IFp+jpFXJAd2aq0auhXSePeZZqZS86NaE4iKvkQequUUrfl5hSzChlAOn5XmOLR+A89AGblQF0xlilF4jRWtgeBRg6esTC3u1MUod2TpPo4OZaQ5nBioJqWYwO2BwgUP+ACEDvE+hDg22vrCSloZ1fAAE/qAauTdYMb5HM5iXOM874fRYJ72Vo1QryBQfv7Oion4c8aJ//ysoDpwBFCD38gufilRUgGnbJK+Ir/+TJQAADt/15uwuGPGIc4wbBl4KDPl06XVP35pzN9Sdv/zjrR7cKDE/B6WwM73xct83pl9FHW38qvpi7xbDUPj31f0uaf/ngZVvww+7dwOYCY5R+maJmgDEAAAAAAA=" alt="" width="82" height="82" decoding="sync" fetchpriority="high"></div><p class="pm-precarga-estado" role="status" aria-live="polite">Preparando Playmatic…</p><div class="pm-precarga-barra" aria-hidden="true"><i></i></div><span class="pm-precarga-porcentaje" aria-hidden="true">8%</span></div></div>
