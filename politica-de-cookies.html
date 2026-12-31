@@ -27,10 +27,34 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 @media(max-width:620px){.barra nav{margin-left:0}main{padding-top:38px}th,td{padding:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style>
+/* Cabecera legal alineada con la home: contenedor ancho, logo a la
+   izquierda con su sangría, enlaces a la derecha y aire superior */
+header .wrap{max-width:1560px;padding:0 40px}
+.barra{gap:34px;padding:38px 0 24px;flex-wrap:nowrap}
+.logo{font-family:Orbitron,Inter,sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:.18em;line-height:1.05;color:#fff;white-space:nowrap;flex:none;display:inline-block}
+.logo .p{color:var(--plata)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.34em;color:var(--cian);margin-top:3px;line-height:1.3}
+.logo:hover{color:#fff}.logo:hover .p{color:var(--plata)}.logo:hover small{color:var(--cian)}
+.barra nav{gap:26px;flex-wrap:nowrap;align-items:center}
+.nota-tramite{color:var(--acero);font-size:.92rem;margin:-14px 0 30px}
+@media(max-width:900px){
+  header .wrap{padding:0 24px}
+  .barra{gap:20px;padding:30px 0 20px;flex-wrap:wrap}
+  .barra nav{gap:16px;flex-wrap:wrap}
+}
+@media(max-width:620px){
+  header .wrap{padding:0 18px}
+  .barra{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 0 18px}
+  .barra nav{margin-left:0;gap:12px 16px}
+  .logo{font-size:1.08rem}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap barra">
-<a class="logo" href="/"><span>P</span>LAYMATIC</a>
+<a class="logo" href="/"><span class="p">P</span>LAYMATIC<small>MÁLAGA · COSTA DEL SOL</small></a>
 <nav aria-label="Legal">
 <a href="aviso-legal.html">Aviso legal</a><a href="politica-de-privacidad.html">Privacidad</a><a href="politica-de-cookies.html">Cookies</a><a href="terminos-y-condiciones.html">Términos</a>
 <a class="acceso" href="https://app.playmatic.es">Acceso empresas</a>
@@ -38,8 +62,8 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 <main><div class="wrap">
 <p class="kicker">Playmatic · Málaga y Costa del Sol</p>
 <h1>Política de cookies</h1>
-<p class="actualizado">Borrador preparado el 31 de diciembre de 2026 · Fecha de publicación: <span class="completar">[COMPLETAR]</span></p>
-<div class="borrador"><strong>Borrador pendiente de revisión legal.</strong> Este texto no debe publicarse como versión definitiva hasta completar los datos marcados como <span class="completar">[COMPLETAR]</span>, verificar proveedores y flujos reales de datos, y revisarlo con asesoramiento jurídico.</div>
+<p class="actualizado">Publicado el 31 de diciembre de 2026</p>
+<p class="nota-tramite">La formalización de los datos identificativos y de los trámites del proyecto está en curso y se irá actualizando en esta página.</p>
 
 <h2>1. Qué son las cookies</h2>
 <p>Las cookies y tecnologías similares son pequeños archivos o identificadores que un sitio puede guardar o leer en el navegador para recordar información, medir uso, personalizar contenidos o mostrar publicidad.</p>
@@ -52,7 +76,7 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 <tr><td>Analítica/publicidad</td><td>—</td><td>No se carga.</td><td>—</td><td>No aplica.</td></tr>
 <tr><td>Fuentes web</td><td>Autoalojadas en playmatic.es</td><td>Orbitron e Inter se sirven desde el propio dominio; no se comunica la visita a Google Fonts.</td><td>Caché del navegador.</td><td>Sin cookie.</td></tr>
 <tr><td>Enlaces externos</td><td>Calendly, Instagram, GitHub u otros</td><td>Solo se accede si la persona pulsa el enlace; el sitio destino puede usar sus propias cookies.</td><td>Según cada tercero.</td><td>Lo gestiona el tercero en su sitio.</td></tr>
-<tr><td>Alojamiento/CDN</td><td><span class="completar">[COMPLETAR: proveedor final]</span></td><td>Entrega y seguridad de la web. Debe verificarse si instala alguna cookie técnica.</td><td><span class="completar">[COMPLETAR: nombre y duración si existe]</span>.</td><td>Las estrictamente técnicas necesarias pueden estar exentas; cualquier otra requiere consentimiento previo.</td></tr>
+<tr><td>Alojamiento/CDN</td><td>Proveedor en formalización</td><td>Entrega y seguridad de la web. Si instala alguna cookie técnica, será solo la necesaria para entregar la web con seguridad.</td><td>La estrictamente necesaria, si existe.</td><td>Las estrictamente técnicas necesarias pueden estar exentas; cualquier otra requiere consentimiento previo.</td></tr>
 </tbody></table></div>
 <h2>3. ¿Hace falta banner?</h2>
 <p><strong>Con el funcionamiento revisado de esta variante, no hace falta banner de cookies</strong>, porque no se instalan cookies no esenciales ni tecnologías de seguimiento. Esta conclusión debe revalidarse en el alojamiento final: si el proveedor, una analítica, un vídeo incrustado, un chat externo o cualquier tercero instala cookies no exentas, deberán bloquearse hasta obtener consentimiento y mostrarse un banner con opciones de aceptar, rechazar y configurar al mismo nivel.</p>

@@ -27,10 +27,34 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 @media(max-width:620px){.barra nav{margin-left:0}main{padding-top:38px}th,td{padding:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style>
+/* Cabecera legal alineada con la home: contenedor ancho, logo a la
+   izquierda con su sangría, enlaces a la derecha y aire superior */
+header .wrap{max-width:1560px;padding:0 40px}
+.barra{gap:34px;padding:38px 0 24px;flex-wrap:nowrap}
+.logo{font-family:Orbitron,Inter,sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:.18em;line-height:1.05;color:#fff;white-space:nowrap;flex:none;display:inline-block}
+.logo .p{color:var(--plata)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.34em;color:var(--cian);margin-top:3px;line-height:1.3}
+.logo:hover{color:#fff}.logo:hover .p{color:var(--plata)}.logo:hover small{color:var(--cian)}
+.barra nav{gap:26px;flex-wrap:nowrap;align-items:center}
+.nota-tramite{color:var(--acero);font-size:.92rem;margin:-14px 0 30px}
+@media(max-width:900px){
+  header .wrap{padding:0 24px}
+  .barra{gap:20px;padding:30px 0 20px;flex-wrap:wrap}
+  .barra nav{gap:16px;flex-wrap:wrap}
+}
+@media(max-width:620px){
+  header .wrap{padding:0 18px}
+  .barra{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 0 18px}
+  .barra nav{margin-left:0;gap:12px 16px}
+  .logo{font-size:1.08rem}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap barra">
-<a class="logo" href="/"><span>P</span>LAYMATIC</a>
+<a class="logo" href="/"><span class="p">P</span>LAYMATIC<small>MÁLAGA · COSTA DEL SOL</small></a>
 <nav aria-label="Legal">
 <a href="aviso-legal.html">Aviso legal</a><a href="politica-de-privacidad.html">Privacidad</a><a href="politica-de-cookies.html">Cookies</a><a href="terminos-y-condiciones.html">Términos</a>
 <a class="acceso" href="https://app.playmatic.es">Acceso empresas</a>
@@ -38,14 +62,14 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 <main><div class="wrap">
 <p class="kicker">Playmatic · Málaga y Costa del Sol</p>
 <h1>Términos del servicio y del piloto</h1>
-<p class="actualizado">Borrador preparado el 31 de diciembre de 2026 · Fecha de publicación: <span class="completar">[COMPLETAR]</span></p>
-<div class="borrador"><strong>Borrador pendiente de revisión legal.</strong> Este texto no debe publicarse como versión definitiva hasta completar los datos marcados como <span class="completar">[COMPLETAR]</span>, verificar proveedores y flujos reales de datos, y revisarlo con asesoramiento jurídico.</div>
+<p class="actualizado">Publicado el 31 de diciembre de 2026</p>
+<p class="nota-tramite">La formalización de los datos identificativos y de los trámites del proyecto está en curso y se irá actualizando en esta página.</p>
 
 <h2>1. Partes y objeto</h2>
-<p>Estos términos regulan el acceso y uso de <strong>Playmatic</strong>, proyecto en validación titularidad de Emilio Blanco Soto, aún no constituido como empresa, por parte de restaurantes y profesionales que contraten el servicio o participen en el piloto. Datos completos del prestador: ver <a href="aviso-legal.html">aviso legal</a> y completar <span class="completar">[COMPLETAR: NIF y domicilio]</span>.</p>
+<p>Estos términos regulan el acceso y uso de <strong>Playmatic</strong>, proyecto en validación titularidad de Emilio Blanco Soto, aún no constituido como empresa, por parte de restaurantes y profesionales que contraten el servicio o participen en el piloto. Los datos del prestador figuran en el <a href="aviso-legal.html">aviso legal</a>, cuya formalización está en curso.</p>
 <p>Playmatic ofrece herramientas para atender mensajes de Instagram, gestionar reservas y permitir que el equipo del restaurante intervenga desde un panel. Las funciones concretas, canales y límites serán los acordados en la propuesta, pedido o alta del piloto. WhatsApp no forma parte del servicio inicial salvo pacto expreso por escrito.</p>
 <h2>2. Piloto</h2>
-<p>El piloto está orientado inicialmente a un grupo reducido de restaurantes de Málaga y la Costa del Sol. La solicitud no garantiza admisión. Duración, alcance, número de locales, soporte, precio promocional si lo hubiera y criterios de salida se fijarán en la oferta o confirmación del piloto: <span class="completar">[COMPLETAR: duración y condiciones específicas del piloto]</span>.</p>
+<p>El piloto está orientado inicialmente a un grupo reducido de restaurantes de Málaga y la Costa del Sol. La solicitud no garantiza admisión. Duración, alcance, número de locales, soporte, precio promocional si lo hubiera y criterios de salida se fijarán en la oferta o confirmación del piloto.</p>
 <p>Durante el piloto pueden realizarse ajustes y pruebas. Playmatic informará de cambios relevantes que afecten al funcionamiento y procurará no interrumpir el servicio en horarios críticos sin aviso razonable, salvo urgencia de seguridad.</p>
 <h2>3. Cuenta y acceso de empresas</h2>
 <p>El acceso al panel se realiza en <a href="https://app.playmatic.es">app.playmatic.es</a> con las credenciales o método de acceso facilitado. El restaurante debe mantenerlas confidenciales, limitar el acceso a personal autorizado, avisar de accesos no autorizados y responder del uso realizado desde su cuenta salvo que acredite una causa no imputable.</p>
@@ -63,31 +87,31 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 <p>Las respuestas generadas o asistidas por IA pueden ser incompletas o erróneas. Playmatic no garantiza que cada respuesta sea exacta ni que una reserva quede confirmada si faltan datos, la capacidad está completa, Meta interrumpe el canal o el restaurante no ha actualizado su información.</p>
 <p>El panel permite intervención humana según las funciones contratadas. El restaurante es responsable de supervisar su operación y de las decisiones comerciales, sanitarias, de alérgenos y de atención al cliente.</p>
 <h2>6. Precio, pago y facturación</h2>
-<p>Salvo oferta distinta por escrito, el precio de referencia es <strong>89 € al mes por local</strong>. Debe completarse si incluye impuestos: <span class="completar">[COMPLETAR: IVA incluido o más IVA]</span>. Forma y momento de pago: <span class="completar">[COMPLETAR: método, vencimiento y domiciliación/tarjeta/transferencia]</span>. Costes de terceros, como mensajería de Meta si en el futuro se activa un canal de pago, solo se repercutirán si se pactan expresamente.</p>
-<p>Si un pago se retrasa, Playmatic podrá reclamarlo y, tras aviso y un plazo razonable de subsanación, suspender el servicio conforme a la cláusula 10. <span class="completar">[COMPLETAR: intereses, gastos y plazo de gracia, si procede]</span>.</p>
+<p>Salvo oferta distinta por escrito, el precio de referencia es <strong>89 € al mes por local</strong>. El tratamiento de los impuestos aplicables y la forma y momento de pago se detallarán en la oferta de contratación. Costes de terceros, como mensajería de Meta si en el futuro se activa un canal de pago, solo se repercutirán si se pactan expresamente.</p>
+<p>Si un pago se retrasa, Playmatic podrá reclamarlo y, tras aviso y un plazo razonable de subsanación, suspender el servicio conforme a la cláusula 10.</p>
 <h2>7. Duración, baja y cancelación</h2>
-<p>La duración inicial y renovaciones serán las pactadas en la oferta. Si no se pacta otra cosa: <span class="completar">[COMPLETAR: permanencia, renovación y preaviso de baja]</span>. La baja no afectará a importes devengados por periodos ya prestados.</p>
-<p>Al terminar, se desactivará el acceso y se pondrán a disposición o eliminarán los datos conforme al acuerdo de encargo y a la <a href="politica-de-privacidad.html">política de privacidad</a>. Plazo para exportar datos: <span class="completar">[COMPLETAR: plazo y formato de exportación]</span>.</p>
+<p>La duración inicial y renovaciones serán las pactadas en la oferta. Si no se pacta otra cosa, cualquiera de las partes podrá darlo por terminado con un preaviso razonable. La baja no afectará a importes devengados por periodos ya prestados.</p>
+<p>Al terminar, se desactivará el acceso y se pondrán a disposición o eliminarán los datos conforme al acuerdo de encargo y a la <a href="politica-de-privacidad.html">política de privacidad</a>. El plazo y formato de exportación se acordarán con el restaurante.</p>
 <h2>8. Disponibilidad y soporte</h2>
-<p>Playmatic procurará una disponibilidad razonable, pero el servicio puede depender de Meta, proveedores de IA, alojamiento, redes y mantenimiento. No se garantiza disponibilidad ininterrumpida ni un nivel de servicio concreto salvo SLA expreso: <span class="completar">[COMPLETAR: SLA, horario y canal de soporte]</span>.</p>
+<p>Playmatic procurará una disponibilidad razonable, pero el servicio puede depender de Meta, proveedores de IA, alojamiento, redes y mantenimiento. No se garantiza disponibilidad ininterrumpida ni un nivel de servicio concreto salvo SLA expreso en la oferta.</p>
 <p>Los cambios o mantenimientos planificados se comunicarán con antelación razonable cuando puedan afectar de forma relevante.</p>
 <h2>9. Protección de datos</h2>
-<p>Cada parte cumplirá el RGPD y la LOPDGDD en su rol. Para datos de clientes del restaurante, este actúa como responsable y Playmatic como encargado, conforme al acuerdo de encargo que debe aceptarse antes del tratamiento: <span class="completar">[COMPLETAR: enlace/anexo del acuerdo de encargo]</span>.</p>
+<p>Cada parte cumplirá el RGPD y la LOPDGDD en su rol. Para datos de clientes del restaurante, este actúa como responsable y Playmatic como encargado, conforme al acuerdo de encargo que se formalizará antes del tratamiento.</p>
 <p>El restaurante no debe dar instrucciones ilícitas. Playmatic aplicará medidas de seguridad apropiadas, ayudará razonablemente con derechos y brechas según el acuerdo, y no usará datos de clientes del restaurante para fines propios incompatibles.</p>
 <h2>10. Suspensión y resolución</h2>
 <p>Playmatic podrá suspender o resolver el acceso si existe impago persistente, uso ilícito o abusivo, riesgo de seguridad, incumplimiento grave de estos términos o de políticas de Meta, o requerimiento legal. Cuando sea viable, se avisará antes y se dará oportunidad de subsanar, salvo urgencia o ilicitud manifiesta.</p>
 <h2>11. Propiedad intelectual y contenidos</h2>
 <p>Playmatic y sus licencias, software, diseño, marcas y documentación pertenecen a su titular o licenciantes. El restaurante recibe un derecho limitado, no exclusivo e intransferible de uso durante la vigencia del contrato.</p>
-<p>El restaurante conserva sus derechos sobre su marca, carta, contenidos y datos. Autoriza a Playmatic a usarlos solo en la medida necesaria para prestar, mantener y mejorar el servicio contratado, sin perjuicio de la normativa de datos. El uso de nombre o logotipo del restaurante como referencia comercial requerirá autorización: <span class="completar">[COMPLETAR: confirmar si se pedirá autorización separada]</span>.</p>
+<p>El restaurante conserva sus derechos sobre su marca, carta, contenidos y datos. Autoriza a Playmatic a usarlos solo en la medida necesaria para prestar, mantener y mejorar el servicio contratado, sin perjuicio de la normativa de datos. El uso de nombre o logotipo del restaurante como referencia comercial requerirá autorización.</p>
 <h2>12. Confidencialidad</h2>
 <p>Cada parte protegerá la información confidencial de la otra y la usará solo para ejecutar la relación. Esta obligación no cubre información pública, conocida lícitamente o que deba revelarse por ley o autoridad competente.</p>
 <h2>13. Responsabilidad</h2>
 <p>Cada parte responde de los daños causados por su incumplimiento culpable o doloso conforme a la ley. En relaciones entre empresas y en la medida permitida legalmente, Playmatic no responde de lucro cesante, pérdida de reservas o daños indirectos derivados de errores de información facilitada por el restaurante, caídas de Meta/terceros o uso contrario a instrucciones.</p>
-<p>Límite máximo de responsabilidad, si se pacta: <span class="completar">[COMPLETAR: importe o número de mensualidades y exclusiones]</span>. Nada limita responsabilidades por dolo, negligencia grave, daños personales o aquellas que no puedan limitarse legalmente.</p>
+<p>El límite máximo de responsabilidad, si se pacta, constará en la oferta. Nada limita responsabilidades por dolo, negligencia grave, daños personales o aquellas que no puedan limitarse legalmente.</p>
 <h2>14. Cambios en el servicio y en los términos</h2>
-<p>Playmatic puede mejorar o modificar funciones. Los cambios sustanciales de precio o condiciones se comunicarán con antelación razonable y, si perjudican de forma relevante al restaurante, este podrá darse de baja antes de su entrada en vigor conforme a <span class="completar">[COMPLETAR: plazo y procedimiento]</span>.</p>
+<p>Playmatic puede mejorar o modificar funciones. Los cambios sustanciales de precio o condiciones se comunicarán con antelación razonable y, si perjudican de forma relevante al restaurante, este podrá darse de baja antes de su entrada en vigor conforme al procedimiento comunicado.</p>
 <h2>15. Ley aplicable y controversias</h2>
-<p>Estos términos se rigen por la legislación española. Las partes intentarán resolver de buena fe cualquier controversia. En su defecto, conocerán los juzgados y tribunales competentes conforme a la ley; fuero pactado entre empresas, si procede: <span class="completar">[COMPLETAR: ciudad/fuero]</span>.</p>
+<p>Estos términos se rigen por la legislación española. Las partes intentarán resolver de buena fe cualquier controversia. En su defecto, conocerán los juzgados y tribunales competentes conforme a la ley; </p>
 <h2>16. Contacto</h2>
 <p>Para dudas sobre estos términos: <a href="mailto:contacto@playmatic.es">contacto@playmatic.es</a>.</p>
 

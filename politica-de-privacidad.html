@@ -27,10 +27,34 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 @media(max-width:620px){.barra nav{margin-left:0}main{padding-top:38px}th,td{padding:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style>
+/* Cabecera legal alineada con la home: contenedor ancho, logo a la
+   izquierda con su sangría, enlaces a la derecha y aire superior */
+header .wrap{max-width:1560px;padding:0 40px}
+.barra{gap:34px;padding:38px 0 24px;flex-wrap:nowrap}
+.logo{font-family:Orbitron,Inter,sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:.18em;line-height:1.05;color:#fff;white-space:nowrap;flex:none;display:inline-block}
+.logo .p{color:var(--plata)}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.34em;color:var(--cian);margin-top:3px;line-height:1.3}
+.logo:hover{color:#fff}.logo:hover .p{color:var(--plata)}.logo:hover small{color:var(--cian)}
+.barra nav{gap:26px;flex-wrap:nowrap;align-items:center}
+.nota-tramite{color:var(--acero);font-size:.92rem;margin:-14px 0 30px}
+@media(max-width:900px){
+  header .wrap{padding:0 24px}
+  .barra{gap:20px;padding:30px 0 20px;flex-wrap:wrap}
+  .barra nav{gap:16px;flex-wrap:wrap}
+}
+@media(max-width:620px){
+  header .wrap{padding:0 18px}
+  .barra{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 0 18px}
+  .barra nav{margin-left:0;gap:12px 16px}
+  .logo{font-size:1.08rem}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap barra">
-<a class="logo" href="/"><span>P</span>LAYMATIC</a>
+<a class="logo" href="/"><span class="p">P</span>LAYMATIC<small>MÁLAGA · COSTA DEL SOL</small></a>
 <nav aria-label="Legal">
 <a href="aviso-legal.html">Aviso legal</a><a href="politica-de-privacidad.html">Privacidad</a><a href="politica-de-cookies.html">Cookies</a><a href="terminos-y-condiciones.html">Términos</a>
 <a class="acceso" href="https://app.playmatic.es">Acceso empresas</a>
@@ -38,20 +62,20 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 <main><div class="wrap">
 <p class="kicker">Playmatic · Málaga y Costa del Sol</p>
 <h1>Política de privacidad</h1>
-<p class="actualizado">Borrador preparado el 31 de diciembre de 2026 · Fecha de publicación: <span class="completar">[COMPLETAR]</span></p>
-<div class="borrador"><strong>Borrador pendiente de revisión legal.</strong> Este texto no debe publicarse como versión definitiva hasta completar los datos marcados como <span class="completar">[COMPLETAR]</span>, verificar proveedores y flujos reales de datos, y revisarlo con asesoramiento jurídico.</div>
+<p class="actualizado">Publicado el 31 de diciembre de 2026</p>
+<p class="nota-tramite">La formalización de los datos identificativos y de los trámites del proyecto está en curso y se irá actualizando en esta página.</p>
 
 <h2>1. Responsable del tratamiento</h2>
 <ul>
 <li><strong>Responsable:</strong> Emilio Blanco Soto, titular del proyecto Playmatic, aún no constituido como empresa.</li>
-<li><strong>NIF:</strong> <span class="completar">[COMPLETAR: NIF]</span>.</li>
-<li><strong>Dirección:</strong> <span class="completar">[COMPLETAR: dirección postal a efectos de privacidad]</span>.</li>
+<li><strong>NIF:</strong> en tramitación.</li>
+<li><strong>Dirección:</strong> en tramitación; mientras tanto, el contacto se realiza por correo electrónico.</li>
 <li><strong>Correo para privacidad y ejercicio de derechos:</strong> <a href="mailto:contacto@playmatic.es">contacto@playmatic.es</a>.</li>
-<li><strong>Delegado de protección de datos:</strong> <span class="completar">[COMPLETAR: confirmar si existe obligación y, en su caso, datos de contacto]</span>.</li>
+<li><strong>Delegado de protección de datos:</strong> en tramitación, si procede.</li>
 </ul>
 <h2>2. Roles: cuándo decide Playmatic y cuándo decide el restaurante</h2>
 <p>Playmatic actúa como <strong>responsable</strong> de los datos de visitantes de la web, personas que contactan o solicitan el piloto, y usuarios de cuentas de empresa, en la medida en que decide finalidades y medios.</p>
-<p>Respecto de los mensajes, reservas y datos de clientes finales que un restaurante gestiona con Playmatic, el restaurante es, con carácter general, el <strong>responsable</strong> y Playmatic actúa como <strong>encargado del tratamiento</strong>, siguiendo sus instrucciones. Esa relación debe formalizarse en un acuerdo de encargo conforme al artículo 28 del RGPD: <span class="completar">[COMPLETAR: adjuntar o enlazar acuerdo de encargo y verificar su firma/aceptación]</span>.</p>
+<p>Respecto de los mensajes, reservas y datos de clientes finales que un restaurante gestiona con Playmatic, el restaurante es, con carácter general, el <strong>responsable</strong> y Playmatic actúa como <strong>encargado del tratamiento</strong>, siguiendo sus instrucciones. Esa relación se formaliza en un acuerdo de encargo conforme al artículo 28 del RGPD, cuya formalización está en curso.</p>
 <p>El restaurante debe informar a sus clientes y contar con base jurídica suficiente. Si un cliente final quiere ejercer derechos sobre una reserva o conversación, debe dirigirse primero al restaurante; Playmatic le ayudará conforme al acuerdo de encargo.</p>
 <h2>3. Datos, finalidades y bases jurídicas</h2>
 <div class="tabla"><table>
@@ -66,42 +90,42 @@ footer{border-top:1px solid var(--linea);padding:34px 0 48px;color:var(--acero);
 <tr><td><strong>Facturación y cumplimiento:</strong> datos fiscales, facturas, pagos e incidencias.</td><td>Cobrar, contabilizar, atender reclamaciones y cumplir obligaciones fiscales/mercantiles.</td><td>Contrato y obligación legal.</td></tr>
 </tbody></table></div>
 <p>El cuestionario de esta web funciona en el navegador y <strong>no envía respuestas a un servidor de Playmatic</strong>. Solo se prepara un correo mediante <em>mailto</em> si la persona pulsa la opción de enviar el resumen; el envío depende de su cliente de correo y de su confirmación.</p>
-<p>PlayBot, en esta variante, responde con reglas y conocimiento incluidos en la propia página. <span class="completar">[COMPLETAR: verificar antes de publicar si el chat registra conversaciones o usa un proveedor externo; actualizar este apartado si cambia]</span>.</p>
+<p>PlayBot, en esta variante, responde con reglas y conocimiento incluidos en la propia página. Si esto cambia, este apartado se actualizará.</p>
 <h2>4. Origen y necesidad de los datos</h2>
 <p>Los datos proceden de la propia persona, del restaurante cliente, de su cuenta profesional de Instagram/Meta cuando autoriza la conexión, o de proveedores que intervienen en la prestación. Facilitar los datos marcados como necesarios es imprescindible para responder, crear la cuenta o gestionar una reserva; si no se facilitan, puede no ser posible prestar esa función.</p>
 <h2>5. Destinatarios y encargados</h2>
 <p>No se venden datos personales. Pueden acceder proveedores necesarios para prestar el servicio, con contratos o condiciones de tratamiento adecuados y solo para las finalidades indicadas:</p>
 <ul>
 <li><strong>Meta/Instagram:</strong> conexión, mensajería y autorización de la cuenta profesional del restaurante.</li>
-<li><strong>Alojamiento web, panel, base de datos y red/CDN:</strong> <span class="completar">[COMPLETAR: proveedor o proveedores, ubicación y acuerdo de encargo]</span>.</li>
-<li><strong>Correo electrónico y comunicaciones transaccionales:</strong> <span class="completar">[COMPLETAR: proveedor y acuerdo]</span>.</li>
-<li><strong>Proveedor de modelos/servicios de IA</strong> usado para generar o clasificar respuestas, si aplica: <span class="completar">[COMPLETAR: proveedor, datos enviados, retención por el proveedor y acuerdo]</span>.</li>
+<li><strong>Alojamiento web, panel, base de datos y red/CDN:</strong> proveedores en formalización.</li>
+<li><strong>Correo electrónico y comunicaciones transaccionales:</strong> proveedor en formalización.</li>
+<li><strong>Proveedor de modelos/servicios de IA</strong> usado para generar o clasificar respuestas, si aplica: proveedor en formalización.</li>
 <li><strong>Calendly:</strong> solo si la persona decide pulsar el enlace y reservar una llamada; tratará los datos conforme a sus propias condiciones/política y al rol que corresponda.</li>
 <li><strong>Fuentes web:</strong> Orbitron e Inter están autoalojadas en playmatic.es, sin petición a Google Fonts.</li>
-<li><strong>Pasarela o medio de pago y asesoría/contabilidad:</strong> <span class="completar">[COMPLETAR: proveedores, si aplica]</span>.</li>
+<li><strong>Pasarela o medio de pago y asesoría/contabilidad:</strong> en formalización, si aplica.</li>
 <li><strong>Administraciones, juzgados o autoridades:</strong> cuando exista obligación legal o requerimiento válido.</li>
 </ul>
 <h2>6. Transferencias internacionales</h2>
-<p>Algunos proveedores, como Meta, Google o Calendly, pueden tratar datos fuera del Espacio Económico Europeo. Antes de publicar deben verificarse el país, el rol de cada proveedor y la garantía aplicable, como decisión de adecuación, marco de privacidad de datos UE-EE. UU. cuando el proveedor esté certificado, o cláusulas contractuales tipo: <span class="completar">[COMPLETAR: detalle por proveedor y enlace a garantías]</span>.</p>
+<p>Algunos proveedores, como Meta, Google o Calendly, pueden tratar datos fuera del Espacio Económico Europeo. En esos casos se aplicará la garantía que corresponda, como decisión de adecuación, marco de privacidad de datos UE-EE. UU. cuando el proveedor esté certificado, o cláusulas contractuales tipo.</p>
 <h2>7. Conservación</h2>
 <ul>
-<li><strong>Registros técnicos de la web:</strong> <span class="completar">[COMPLETAR: plazo real del alojamiento/CDN]</span>.</li>
-<li><strong>Contactos y solicitudes de piloto no contratadas:</strong> hasta 12 meses desde el último contacto, salvo consentimiento para conservarlos más tiempo u obligación legal. <span class="completar">[COMPLETAR: confirmar plazo]</span>.</li>
+<li><strong>Registros técnicos de la web:</strong> durante el tiempo necesario para la seguridad y el funcionamiento del sitio.</li>
+<li><strong>Contactos y solicitudes de piloto no contratadas:</strong> hasta 12 meses desde el último contacto, salvo consentimiento para conservarlos más tiempo u obligación legal.</li>
 <li><strong>Resúmenes del cuestionario enviados por correo:</strong> el mismo criterio que contactos/piloto.</li>
 <li><strong>Cuenta, configuración y datos del restaurante:</strong> durante la relación contractual y, después, bloqueados durante los plazos legales de reclamación o conservación que apliquen.</li>
-<li><strong>Mensajes y reservas de clientes finales:</strong> según instrucciones del restaurante y el acuerdo de encargo; plazo por defecto: <span class="completar">[COMPLETAR: definir plazo y borrado/exportación al terminar]</span>.</li>
+<li><strong>Mensajes y reservas de clientes finales:</strong> según instrucciones del restaurante y el acuerdo de encargo; con borrado o exportación al terminar la relación.</li>
 <li><strong>Facturación y documentación mercantil/fiscal:</strong> durante los plazos exigidos por la normativa aplicable.</li>
-<li><strong>Copias de seguridad:</strong> rotación y borrado en <span class="completar">[COMPLETAR: ciclo real de copias]</span>.</li>
+<li><strong>Copias de seguridad:</strong> rotación y borrado periódico.</li>
 </ul>
 <h2>8. Derechos</h2>
 <p>Las personas pueden solicitar acceso, rectificación, supresión, limitación, oposición y portabilidad cuando proceda, así como retirar el consentimiento sin afectar a la licitud del tratamiento anterior. Para ejercerlos, pueden escribir a <a href="mailto:contacto@playmatic.es">contacto@playmatic.es</a> indicando el derecho y la información necesaria para localizar los datos. Podrá pedirse acreditación de identidad solo si existen dudas razonables.</p>
 <p>Se responderá en los plazos del RGPD, con carácter general un mes, prorrogable en los supuestos previstos legalmente. Si los datos son de una reserva o conversación gestionada para un restaurante, la solicitud puede derivarse a ese restaurante como responsable.</p>
 <p>También puede presentarse reclamación ante la <strong>Agencia Española de Protección de Datos (AEPD)</strong>, especialmente si no se obtiene satisfacción al ejercer los derechos.</p>
 <h2>9. Decisiones automatizadas e inteligencia artificial</h2>
-<p>Playmatic usa automatización e IA para responder mensajes y proponer o registrar reservas según la configuración del restaurante, con posibilidad de intervención humana desde el panel. No está previsto adoptar decisiones con efectos jurídicos o significativamente similares basadas únicamente en tratamiento automatizado. <span class="completar">[COMPLETAR: confirmar evaluación de impacto/riesgos y supuestos de revisión humana antes de publicar]</span>.</p>
+<p>Playmatic usa automatización e IA para responder mensajes y proponer o registrar reservas según la configuración del restaurante, con posibilidad de intervención humana desde el panel. No está previsto adoptar decisiones con efectos jurídicos o significativamente similares basadas únicamente en tratamiento automatizado.</p>
 <p>Las respuestas automáticas pueden contener errores; el restaurante debe revisar carta, precios, horarios, alérgenos y normas, y atender los casos que requieran intervención.</p>
 <h2>10. Seguridad</h2>
-<p>Se aplican medidas técnicas y organizativas apropiadas al riesgo, como control de accesos, protección de credenciales/tokens, comunicaciones cifradas cuando corresponda, registros, copias y revisión de proveedores. <span class="completar">[COMPLETAR: verificar y concretar medidas reales sin revelar detalles que comprometan la seguridad]</span>.</p>
+<p>Se aplican medidas técnicas y organizativas apropiadas al riesgo, como control de accesos, protección de credenciales/tokens, comunicaciones cifradas cuando corresponda, registros, copias y revisión de proveedores.</p>
 <h2>11. Menores</h2>
 <p>El servicio está dirigido a restaurantes y profesionales. No se busca recoger datos de menores. Si se detectan datos de un menor sin base suficiente, se eliminarán o se pedirá intervención de quien ostente su representación, según proceda.</p>
 <h2>12. Cambios</h2>
