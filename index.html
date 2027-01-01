@@ -1705,10 +1705,16 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
    teléfono y después el panel, que entra fundiéndose sobre el teléfono. */
 @media(max-width:859px){
   html.motion body{overflow-x:clip}
-  html.motion .hero{overflow-x:clip;overflow-y:visible;padding-bottom:0}
-  html.motion .hero .wrap.hero-grid{min-height:calc(100svh + 2750px);align-content:start;row-gap:96px}
+  /* Contención de raíz: el hero deja de ser grid en móvil (la escena era
+     una fila y el sticky quedaba constreñido a ella, invadiendo las
+     secciones vecinas al bajar y al subir). En bloque, la escena sticky
+     recorre todo el alto del hero y se libera dentro de él; overflow:clip
+     recorta sin crear contenedor de scroll, así el sticky sigue vivo. */
+  html.motion .hero{overflow:clip;padding-bottom:0}
+  html.motion .hero .wrap.hero-grid{display:block;min-height:calc(100svh + 2750px)}
   html.motion .hero .nota{margin-bottom:8px}
-  html.motion .escena{position:sticky;top:0;height:100svh;display:block;pointer-events:none;contain:layout paint}
+  html.motion .escena{position:sticky;top:0;height:100svh;display:block;pointer-events:none;overflow:hidden;margin-top:96px;background:linear-gradient(180deg,var(--obsidiana),var(--noche));z-index:2}
+  html.motion .marquesina{position:relative;z-index:3}
   html.motion .escena .repetir{pointer-events:auto}
   .playbot{z-index:1000;pointer-events:none}
   .playbot-saludo,.playbot-boton,.playbot-ventana{pointer-events:auto}
@@ -2225,6 +2231,8 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
     var t=Math.max(0,Math.min(1,(p-.60)/.08));
     var escala=alturaEstable<=700?.86:1,escalaP=alturaEstable<=700?.9:1;
     telefono.style.opacity=String(1-t);
+    telefono.style.visibility=t>=1?'hidden':'visible';
+    panel.style.visibility=t<=0?'hidden':'visible';
     telefono.style.transform='translate3d(-50%,'+(-54-t*4)+'%,0) scale('+escala+')';
     telefono.style.pointerEvents=t>.5?'none':'auto';
     panel.style.opacity=String(t);
@@ -2232,7 +2240,7 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
     panel.style.pointerEvents=t>.5?'auto':'none';
   }
   function limpiarFaseMovil(){
-    [telefono,panel].forEach(function(e){if(e){e.style.opacity='';e.style.transform='';e.style.pointerEvents='';}});
+    [telefono,panel].forEach(function(e){if(e){e.style.opacity='';e.style.transform='';e.style.pointerEvents='';e.style.visibility='';}});
   }
   var temporizadores=[];
   var repitiendo=false;
@@ -2737,7 +2745,20 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
     boton.setAttribute("aria-label",abierto?T().cerrar:T().abrir);
     if(iniciado){msgs.innerHTML="";iniciado=false;if(abierto)iniciar()}
   });
-  function mostrarSaludo(){setTimeout(function(){if(!abierto&&!saludoCerrado)saludo.hidden=false},reducido?250:900);}
+  /* En móvil el saludo no tapa la escena hero: aparece solo cuando el
+     hero ya ha salido de pantalla; si se vuelve a él, se oculta. */
+  var saludoListo=false;
+  function saludoMovilOk(){
+    if(!matchMedia('(max-width:859px)').matches)return true;
+    var hero=document.querySelector('.hero');
+    return !hero||hero.getBoundingClientRect().bottom<innerHeight*.5;
+  }
+  function revisarSaludo(){
+    if(abierto||saludoCerrado||!saludoListo)return;
+    saludo.hidden=!saludoMovilOk();
+  }
+  addEventListener('scroll',revisarSaludo,{passive:true});
+  function mostrarSaludo(){setTimeout(function(){saludoListo=true;revisarSaludo()},reducido?250:900);}
   if(document.documentElement.classList.contains('pm-cargando')){document.documentElement.addEventListener('pm-lista',mostrarSaludo,{once:true});}else{mostrarSaludo();}
 })();
 </script>
