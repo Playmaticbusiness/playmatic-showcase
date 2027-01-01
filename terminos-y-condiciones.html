@@ -76,6 +76,12 @@ header .wrap.barra .logo small{display:block}
 @media(max-width:700px){header .wrap.barra .logo img.logo-img{width:165px}}
 </style>
 <!-- playmatic-logo-grafico-20261231-1945 -->
+<script>/* Al recargar, empezar arriba: sin esto Safari restaura el scroll y la fila del logo queda tapada por su barra. Con ancla (#...) se respeta el destino. */
+(function(){try{var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var recarga=nav?nav.type==='reload':(performance.navigation&&performance.navigation.type===1);if(recarga&&!location.hash){if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo({top:0,left:0,behavior:'instant'});document.addEventListener('DOMContentLoaded',function(){window.scrollTo({top:0,left:0,behavior:'instant'})});window.addEventListener('load',function(){window.scrollTo({top:0,left:0,behavior:'instant'})});}}catch(e){}})();
+</script>
+<style>/* Cabecera móvil completa bajo la barra del navegador, con aire y zona segura */
+@media(max-width:859px){header{position:relative}header .wrap.barra,.barra{padding-top:calc(24px + env(safe-area-inset-top,0px))}}
+</style>
 </head>
 <body>
 <header><div class="wrap barra">
