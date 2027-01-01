@@ -1710,7 +1710,8 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
   html.motion .hero{overflow:clip;padding-bottom:0}
   html.motion .hero .wrap.hero-grid{display:block;min-height:calc(100svh + 2750px)}
   html.motion .hero .nota{margin-bottom:8px}
-  html.motion .escena{position:sticky;top:max(8px,calc((100svh - 680px)/2));height:min(680px,calc(100svh - 16px));display:block;pointer-events:none;margin-top:28px;z-index:2}
+  html.motion .hero-grid>div:first-child{position:relative;z-index:3}
+  html.motion .escena{position:sticky;top:max(6px,calc((100svh - 700px)/2));height:min(700px,calc(100svh - 12px));display:block;pointer-events:none;margin-top:44px;z-index:2}
   html.motion .marquesina{position:relative;z-index:3}
   html.motion .escena .repetir{pointer-events:auto}
   .playbot{z-index:1000;pointer-events:none}
@@ -1719,8 +1720,12 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
   .playbot-saludo button{z-index:3;min-width:44px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* Transformación fija, nunca escrita por JS: solo cambia la opacidad.
      Mover translate/scale por frame era el temblor al deslizar. */
-  html.motion .escena .telefono,html.motion .escena .panel-sim{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
-  html.motion .escena .telefono{width:min(330px,92vw)}
+  html.motion .escena .telefono,html.motion .escena .panel-sim{position:absolute;left:50%;margin:0}
+  /* Teléfono anclado arriba de la escena, nunca centrado: centrado en
+     una caja más baja que él se salía por arriba y tapaba la línea
+     de precio. Escala fija en CSS para que quepa entero en pantalla. */
+  html.motion .escena .telefono{top:0;width:min(330px,92vw);transform:translateX(-50%) scale(.9);transform-origin:top center}
+  html.motion .escena .panel-sim{top:50%;transform:translate(-50%,-50%)}
   html.motion .escena .panel-sim{width:min(560px,94vw);opacity:0;visibility:hidden;pointer-events:none}
   html.motion .escena .mensajes{min-height:0}
   /* Entradas cortas y sin desplazamiento: al invertir el scroll no
