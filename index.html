@@ -1688,6 +1688,22 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
 @media(max-width:700px){header .wrap.barra .logo img.logo-img,footer .logo.pie-logo img.logo-img{width:165px}}
 </style>
 <!-- playmatic-logo-grafico-home-20261231-1948 -->
+<style id="escena-secuencial-scroll">
+/* Escena secuencial ligada al scroll (1 ene): en escritorio el hero
+   queda fijo mientras se baja; primero se completa la conversación
+   del móvil y después aparecen las tarjetas del panel. */
+@media(min-width:860px){
+  html.motion .hero{overflow-x:clip;overflow-y:visible;min-height:calc(100vh + 920px)}
+  html.motion .hero .wrap.hero-grid{position:sticky;top:104px}
+}
+@media(min-width:860px) and (max-height:760px){
+  html.motion .hero .wrap.hero-grid{top:88px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{min-height:0!important}
+  .hero .wrap.hero-grid{position:static!important}
+}
+</style>
 </head>
 <body>
 <div class="pm-precarga" role="progressbar" aria-label="Cargando Playmatic" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><div class="pm-precarga-caja"><div class="pm-precarga-anillo" aria-hidden="true"><svg viewBox="0 0 132 132"><circle class="pm-precarga-pista" cx="66" cy="66" r="60"></circle><circle class="pm-precarga-arco" cx="66" cy="66" r="60"></circle></svg><img class="pm-precarga-p" src="data:image/webp;base64,UklGRm4EAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQUxQSIIBAAABkHPbtrE957Nt27ZtW7Fbq3La/AWrs23btm3jxMnNuM/dVXIjYgJI+1/7X/tf+1+GZtkVRlqZHxftrhzb2WA/XNk6o5e7Umw1mh9en91qjx0zH+9vBR5/Xp0BHvPz8TbgMS+JQI8v5aDHN3PQ41up6PHZSPR4rTV6PBG+V0Xo8UFr9LgHvgM26HEXfIvgexqBHg+DbwF8R83RexiC3ucC9LgMvh4lebRxg2RvChmiJKNJtmlPRUxQkjrpOFwWMV5JGqXjckX7T7uqRjr211Vrqp+Lq1wHflStz3evSfYTixyrJMbaH75q+IrRex6N3hkr9JYQeqPQexmD3hYT9IYSeKfs0RtM4J2yA+9dCYE3jcDbag3eqWjC7nwUYXcpk7A7EU3YrQgg6B4MtyDolieSEhrXhlpzAu7yrHITUkWpffr8B9+9fnZm8fQKN1JIMTNH/27/Pn93TXnFH0yL9XIgxRRTSQiLadT+0/77X549IlogMp22WGAGRNr/2v/a//+GB1ZQOCDGAgAAEB8AnQEqAAEAAT4pFIlDIb+hEwhcFfgChLS3cLs7Q3OZoRTkeoRRnvIHk3R0rBRAz/wO51SR9hGJ/oJjbD2zAHc6pI+wjE/0Exth7ZgDucQfhe/UVVB6ajc6dkmyTr4kj2nEIVaYAjsjtdlkvs2CaEqYiMAddsBAJ8dE85Iy1h+cdNDdbdAmMo+++Ydj9qA9HmhbIrM5CC6v8DJcVj75v3tskOjfJSiTRxJI9ps/AgFH0hgtcpotaEjWhtiVdbGWkMkfVqLAF9pZhZIOdUiiaysCOEeIv8DudUMvaobUPwYr0DHn01/A7nVJH2EYn+gmNsPbMAdzqkj7CMT/QTG2GoAA/v/uWUAABf//+h5MMzIWJlKvzdsiDzFy2f++0cJEYb/TKQ1Jfw2Y+xj/+cu454JretwwWGD9Gkxmy6Fl1TmPDA+Zi/owWcrUPb0C1nOowT7iDsqoT2n7K9e1p6WyskLo0RdbsCjenfzhfapA1b8avgB9sJIk2KxeWD6iyFNE8xTxyalHH8CiKxGCcTQXbEMu0Wgv/+l1QgBazpKczrVQ+Rl20KItcC7g6kzWMRdcNBUoRGmuMuvdMX8IFp+jpFXJAd2aq0auhXSePeZZqZS86NaE4iKvkQequUUrfl5hSzChlAOn5XmOLR+A89AGblQF0xlilF4jRWtgeBRg6esTC3u1MUod2TpPo4OZaQ5nBioJqWYwO2BwgUP+ACEDvE+hDg22vrCSloZ1fAAE/qAauTdYMb5HM5iXOM874fRYJ72Vo1QryBQfv7Oion4c8aJ//ysoDpwBFCD38gufilRUgGnbJK+Ir/+TJQAADt/15uwuGPGIc4wbBl4KDPl06XVP35pzN9Sdv/zjrR7cKDE/B6WwM73xct83pl9FHW38qvpi7xbDUPj31f0uaf/ngZVvww+7dwOYCY5R+maJmgDEAAAAAAA=" alt="" width="82" height="82" decoding="sync" fetchpriority="high"></div><p class="pm-precarga-estado" role="status" aria-live="polite">Preparando Playmatic…</p><div class="pm-precarga-barra" aria-hidden="true"><i></i></div><span class="pm-precarga-porcentaje" aria-hidden="true">8%</span></div></div>
@@ -2164,23 +2180,83 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
 <script>
 (function(){
   var reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=matchMedia('(max-width:859px)');
+  var hero=document.querySelector('.hero');
   var pasos=[].slice.call(document.querySelectorAll('[data-paso]'));
+  var pasosTelefono=[].slice.call(document.querySelectorAll('.telefono [data-paso]'));
+  var pasosPanel=[].slice.call(document.querySelectorAll('.panel-sim [data-paso]'));
+  var telefono=document.querySelector('.telefono');
+  var panel=document.querySelector('.panel-sim');
   var escribiendo=document.getElementById('escribiendo');
   var temporizadores=[];
+  var repitiendo=false;
+  var pendiente=false;
   function paso(n){pasos.forEach(function(e){if(+e.dataset.paso===n)e.classList.add('visible')});}
+  function mostrar(lista,n,visible){lista.forEach(function(e){if(+e.dataset.paso===n)e.classList.toggle('visible',visible)});}
+  function progreso(el){
+    if(!el)return 1;
+    var r=el.getBoundingClientRect();
+    var inicio=innerHeight*.88;
+    var recorrido=Math.max(220,r.height*.78);
+    return Math.max(0,Math.min(1,(inicio-r.top)/recorrido));
+  }
+  function escenaScroll(){
+    pendiente=false;
+    if(reducido||repitiendo)return;
+    if(!movil.matches){
+      var r=hero.getBoundingClientRect();
+      var total=Math.max(1,hero.offsetHeight-innerHeight);
+      var p=Math.max(0,Math.min(1,-r.top/total));
+      mostrar(pasosTelefono,0,p>=.01);
+      escribiendo.classList.toggle('visible',p>=.14&&p<.25);
+      mostrar(pasosTelefono,1,p>=.25);
+      mostrar(pasosTelefono,2,p>=.38);
+      mostrar(pasosTelefono,3,p>=.50);
+      mostrar(pasosPanel,1,p>=.63);
+      mostrar(pasosPanel,2,p>=.77);
+      mostrar(pasosPanel,3,p>=.90);
+      return;
+    }
+    var pTelefono=progreso(telefono);
+    var pPanel=progreso(panel);
+    mostrar(pasosTelefono,0,pTelefono>=.04);
+    escribiendo.classList.toggle('visible',pTelefono>=.27&&pTelefono<.43);
+    mostrar(pasosTelefono,1,pTelefono>=.43);
+    mostrar(pasosTelefono,2,pTelefono>=.63);
+    mostrar(pasosTelefono,3,pTelefono>=.83);
+    mostrar(pasosPanel,1,pPanel>=.08);
+    mostrar(pasosPanel,2,pPanel>=.40);
+    mostrar(pasosPanel,3,pPanel>=.70);
+  }
+  function pedirEscenaScroll(){
+    if(pendiente)return;
+    pendiente=true;
+    requestAnimationFrame(escenaScroll);
+  }
   function escena(){
     temporizadores.forEach(clearTimeout);temporizadores=[];
     pasos.forEach(function(e){e.classList.remove('visible')});
     escribiendo.classList.remove('visible');
     if(reducido){pasos.forEach(function(e){e.classList.add('visible')});return;}
-    [[500,function(){paso(0)}],
-     [1500,function(){escribiendo.classList.add('visible')}],
-     [2700,function(){escribiendo.classList.remove('visible');paso(1)}],
-     [4600,function(){paso(2)}],
-     [6500,function(){paso(3)}]
+    if(!repitiendo){escenaScroll();return;}
+    [[400,function(){mostrar(pasosTelefono,0,true)}],
+     [1300,function(){escribiendo.classList.add('visible')}],
+     [2400,function(){escribiendo.classList.remove('visible');mostrar(pasosTelefono,1,true)}],
+     [3900,function(){mostrar(pasosTelefono,2,true)}],
+     [5400,function(){mostrar(pasosTelefono,3,true)}],
+     [6800,function(){mostrar(pasosPanel,1,true)}],
+     [7900,function(){mostrar(pasosPanel,2,true)}],
+     [9000,function(){mostrar(pasosPanel,3,true);repitiendo=false;pedirEscenaScroll()}]
     ].forEach(function(g){temporizadores.push(setTimeout(g[1],g[0]))});
   }
-  document.getElementById('repetir').addEventListener('click',escena);
+  document.getElementById('repetir').addEventListener('click',function(){
+    repitiendo=true;
+    escena();
+  });
+  addEventListener('scroll',pedirEscenaScroll,{passive:true});
+  addEventListener('resize',function(){
+    if(!repitiendo){pedirEscenaScroll();}
+  },{passive:true});
   if(document.documentElement.classList.contains('pm-cargando')){document.documentElement.addEventListener('pm-lista',escena,{once:true});}else{escena();}
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)||reducido){els.forEach(function(e){e.classList.add('visible')});return;}
