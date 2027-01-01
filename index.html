@@ -1699,41 +1699,39 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
 @media(min-width:860px) and (max-height:760px){
   html.motion .hero .wrap.hero-grid{top:88px}
 }
-/* Móvil: misma escena fija ligada al scroll que en escritorio. El titular
-   sale, la escena se queda fija a pantalla completa (svh, estable con las
-   barras de Safari) y al deslizar avanza primero la conversación del
-   teléfono y después el panel, que entra fundiéndose sobre el teléfono. */
+/* Móvil (revisado 1 ene): escena sticky de alto fijo en px, NO 100svh.
+   Con 100svh el teléfono quedaba centrado en una caja de pantalla
+   completa dentro del flujo: hueco enorme sobre él antes de fijarse y
+   corte al subir. Ahora la caja mide lo que el teléfono, se pega
+   centrada con top calculado en svh (estable con las barras) y en
+   flujo queda justo bajo el precio, completa. Sin fondo ni recorte. */
 @media(max-width:859px){
   html.motion body{overflow-x:clip}
-  /* Contención de raíz: el hero deja de ser grid en móvil (la escena era
-     una fila y el sticky quedaba constreñido a ella, invadiendo las
-     secciones vecinas al bajar y al subir). En bloque, la escena sticky
-     recorre todo el alto del hero y se libera dentro de él; overflow:clip
-     recorta sin crear contenedor de scroll, así el sticky sigue vivo. */
   html.motion .hero{overflow:clip;padding-bottom:0}
   html.motion .hero .wrap.hero-grid{display:block;min-height:calc(100svh + 2750px)}
   html.motion .hero .nota{margin-bottom:8px}
-  html.motion .escena{position:sticky;top:0;height:100svh;display:block;pointer-events:none;overflow:hidden;margin-top:96px;background:linear-gradient(180deg,var(--obsidiana),var(--noche));z-index:2}
+  html.motion .escena{position:sticky;top:max(8px,calc((100svh - 680px)/2));height:min(680px,calc(100svh - 16px));display:block;pointer-events:none;margin-top:28px;z-index:2}
   html.motion .marquesina{position:relative;z-index:3}
   html.motion .escena .repetir{pointer-events:auto}
   .playbot{z-index:1000;pointer-events:none}
   .playbot-saludo,.playbot-boton,.playbot-ventana{pointer-events:auto}
   .playbot-saludo{position:relative;z-index:2;touch-action:manipulation}
   .playbot-saludo button{z-index:3;min-width:44px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  html.motion .escena .telefono,html.motion .escena .panel-sim{position:absolute;left:50%;top:calc(50svh + 28px);margin:0;will-change:opacity,transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  html.motion .escena .telefono{width:min(348px,92vw);transform:translate3d(-50%,-54%,0)}
-  html.motion .escena .panel-sim{width:min(560px,94vw);opacity:0;pointer-events:none;transform:translate3d(-50%,-46%,0)}
+  /* Transformación fija, nunca escrita por JS: solo cambia la opacidad.
+     Mover translate/scale por frame era el temblor al deslizar. */
+  html.motion .escena .telefono,html.motion .escena .panel-sim{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
+  html.motion .escena .telefono{width:min(330px,92vw)}
+  html.motion .escena .panel-sim{width:min(560px,94vw);opacity:0;visibility:hidden;pointer-events:none}
   html.motion .escena .mensajes{min-height:0}
-}
-@media(max-width:859px) and (max-height:700px){
-  html.motion .escena .telefono{transform:translate3d(-50%,-54%,0) scale(.86)}
-  html.motion .escena .panel-sim{transform:translate3d(-50%,-50%,0) scale(.9)}
+  /* Entradas cortas y sin desplazamiento: al invertir el scroll no
+     parpadean ni empujan la escena. */
+  html.motion .escena .burbuja,html.motion .escena .tarjeta{transform:none;transition:opacity .45s ease}
 }
 @media(prefers-reduced-motion:reduce){
   .hero{min-height:0!important}
   .hero .wrap.hero-grid{position:static!important}
   .escena{position:static!important;height:auto!important;pointer-events:auto!important}
-  .escena .telefono,.escena .panel-sim{position:static!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+  .escena .telefono,.escena .panel-sim{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
 }
 </style>
 </head>
@@ -2225,22 +2223,25 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
      y eso hacía temblar la escena y saltar el progreso. Solo se
      recalcula si cambia el ancho (giro), no por las barras. */
   var alturaEstable=innerHeight,anchoEstable=innerWidth;
-  var movilPActual=null,movilPObjetivo=0,movilAnimando=false;
+  var inicioMovil=null;
+  function calcularInicioMovil(){
+    if(!escenaEl){inicioMovil=0;return;}
+    var topEscena=0,el=escenaEl;
+    while(el){topEscena+=el.offsetTop;el=el.offsetParent;}
+    var pegado=Math.max(8,(innerHeight-680)/2);
+    inicioMovil=topEscena-pegado;
+  }
   function aplicarFaseMovil(p){
-    if(!escenaEl||!telefono||!panel)return;
+    if(!telefono||!panel)return;
     var t=Math.max(0,Math.min(1,(p-.60)/.08));
-    var escala=alturaEstable<=700?.86:1,escalaP=alturaEstable<=700?.9:1;
     telefono.style.opacity=String(1-t);
     telefono.style.visibility=t>=1?'hidden':'visible';
-    panel.style.visibility=t<=0?'hidden':'visible';
-    telefono.style.transform='translate3d(-50%,'+(-54-t*4)+'%,0) scale('+escala+')';
-    telefono.style.pointerEvents=t>.5?'none':'auto';
     panel.style.opacity=String(t);
-    panel.style.transform='translate3d(-50%,'+(-46-t*4)+'%,0) scale('+escalaP+')';
+    panel.style.visibility=t<=0?'hidden':'visible';
     panel.style.pointerEvents=t>.5?'auto':'none';
   }
   function limpiarFaseMovil(){
-    [telefono,panel].forEach(function(e){if(e){e.style.opacity='';e.style.transform='';e.style.pointerEvents='';e.style.visibility='';}});
+    [telefono,panel].forEach(function(e){if(e){e.style.opacity='';e.style.pointerEvents='';e.style.visibility='';}});
   }
   var temporizadores=[];
   var repitiendo=false;
@@ -2255,30 +2256,15 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
     return Math.max(0,Math.min(1,(inicio-r.top)/recorrido));
   }
   function pintarMovil(p){
-    /* Histéresis: un paso ya visible no parpadea si el dedo se queda
-       justo sobre su umbral. */
-    function pasoMovil(lista,n,umbral){
-      var visible=lista.some(function(e){return +e.dataset.paso===n&&e.classList.contains('visible')});
-      mostrar(lista,n,p>=umbral-(visible?.015:0));
-    }
-    pasoMovil(pasosTelefono,0,.02);
+    mostrar(pasosTelefono,0,p>=.02);
     escribiendo.classList.toggle('visible',p>=.13&&p<.24);
-    pasoMovil(pasosTelefono,1,.24);
-    pasoMovil(pasosTelefono,2,.38);
-    pasoMovil(pasosTelefono,3,.52);
-    pasoMovil(pasosPanel,1,.72);
-    pasoMovil(pasosPanel,2,.84);
-    pasoMovil(pasosPanel,3,.95);
+    mostrar(pasosTelefono,1,p>=.24);
+    mostrar(pasosTelefono,2,p>=.38);
+    mostrar(pasosTelefono,3,p>=.52);
+    mostrar(pasosPanel,1,p>=.72);
+    mostrar(pasosPanel,2,p>=.84);
+    mostrar(pasosPanel,3,p>=.95);
     aplicarFaseMovil(p);
-  }
-  function animarMovil(){
-    if(reducido||repitiendo||!movil.matches){movilAnimando=false;return;}
-    var diferencia=movilPObjetivo-movilPActual;
-    movilPActual+=diferencia*.16;
-    if(Math.abs(diferencia)<.0006)movilPActual=movilPObjetivo;
-    pintarMovil(movilPActual);
-    if(movilPActual!==movilPObjetivo){requestAnimationFrame(animarMovil);}
-    else{movilAnimando=false;}
   }
   function escenaScroll(){
     pendiente=false;
@@ -2298,15 +2284,11 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
       mostrar(pasosPanel,3,p>=.91);
       return;
     }
-    /* Móvil: mismo progreso que escritorio sobre el recorrido del hero,
-       descontando el titular, para que la escena fija avance al deslizar:
-       primero la conversación completa y después el panel. */
-    var rM=hero.getBoundingClientRect();
-    var titular=hero.querySelector('.hero-grid>div:first-child');
-    var arranque=(titular?titular.offsetHeight:420)+40-alturaEstable*.32;
-    movilPObjetivo=Math.max(0,Math.min(1,(-rM.top-arranque)/1900));
-    if(movilPActual===null)movilPActual=movilPObjetivo;
-    if(!movilAnimando){movilAnimando=true;requestAnimationFrame(animarMovil);}
+    /* Móvil: progreso directo del scroll, sin interpolación ni lecturas
+       de layout por frame. El arranque se cachea y solo se recalcula
+       al girar o cargar; deslizar no mueve la escena, solo pinta pasos. */
+    if(inicioMovil===null)calcularInicioMovil();
+    pintarMovil(Math.max(0,Math.min(1,(scrollY-inicioMovil)/1900)));
   }
   function pedirEscenaScroll(){
     if(pendiente)return;
@@ -2337,7 +2319,7 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
   });
   addEventListener('scroll',pedirEscenaScroll,{passive:true});
   addEventListener('resize',function(){
-    if(Math.abs(innerWidth-anchoEstable)>1){anchoEstable=innerWidth;alturaEstable=innerHeight;}
+    if(Math.abs(innerWidth-anchoEstable)>1){anchoEstable=innerWidth;alturaEstable=innerHeight;inicioMovil=null;}
     if(!repitiendo){pedirEscenaScroll();}
   },{passive:true});
   if(document.documentElement.classList.contains('pm-cargando')){document.documentElement.addEventListener('pm-lista',escena,{once:true});}else{escena();}
