@@ -1706,9 +1706,10 @@ header .wrap.barra .logo small,footer .logo.pie-logo small{display:block}
 @media(max-width:859px){
   html.motion body{overflow-x:clip}
   html.motion .hero{overflow-x:clip;overflow-y:visible;padding-bottom:0}
-  html.motion .hero .wrap.hero-grid{min-height:calc(100svh + 2750px);align-content:start}
+  html.motion .hero .wrap.hero-grid{min-height:calc(100svh + 2750px);align-content:start;row-gap:96px}
+  html.motion .hero .nota{margin-bottom:8px}
   html.motion .escena{position:sticky;top:0;height:100svh;height:100dvh;display:block}
-  html.motion .escena .telefono,html.motion .escena .panel-sim{position:absolute;left:50%;top:50%;margin:0;will-change:opacity,transform}
+  html.motion .escena .telefono,html.motion .escena .panel-sim{position:absolute;left:50%;top:calc(50% + 28px);margin:0;will-change:opacity,transform}
   html.motion .escena .telefono{width:min(348px,92vw);transform:translate(-50%,-54%)}
   html.motion .escena .panel-sim{width:min(560px,94vw);opacity:0;pointer-events:none;transform:translate(-50%,-46%)}
   html.motion .escena .mensajes{min-height:0}
